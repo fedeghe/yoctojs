@@ -1,7 +1,7 @@
 /*
-yoctojs v0.0.5 (build 57)
+yoctojs v0.0.5 (build 59)
 Federico Ghedina <fedeghe@gmail.com>
-~6.17KB
+~6.18KB
 */
 (function(fn) {
             var root
@@ -33,7 +33,7 @@ Federico Ghedina <fedeghe@gmail.com>
             t2 = ({}).toString.call(o).match(/\[object\sArray\]/);
         return t1 && !!(t2 && t2.length);
     }
-    function isElement(o) {
+        function isElement(o) {
         return (
             typeof HTMLElement === 'object'
                 ? o instanceof HTMLElement

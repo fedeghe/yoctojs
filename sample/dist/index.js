@@ -28,7 +28,7 @@
             t2 = ({}).toString.call(o).match(/\[object\sArray\]/);
         return t1 && !!(t2 && t2.length);
     }
-    function isElement(o) {
+        function isElement(o) {
         return (
             typeof HTMLElement === 'object'
                 ? o instanceof HTMLElement
