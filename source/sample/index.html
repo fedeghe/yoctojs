@@ -19,18 +19,16 @@
             <span>foo</span>
             <span>bar</span>
         </div>
-        <pre>
-var t = Y('#one span')
+        <pre>var t = Y('#one span')
 t.style({
     color:'red'
 }).setAttrs({
     title: function (el) {
         return el.innerHTML
     }
-}).on('click', function (e, el) {
+}).once('click', function (e, el) {
     Y(el).style({color:'green'}).html('yeah')
-})
-            </pre>
+});</pre>
     </section>
     <section>
         <h3>Select, context, toggle on click</h3>
@@ -38,21 +36,17 @@ t.style({
             <button>toggle</button>
             <p>might be hidden</p>
         </div>
-        <pre>
-Y.setContext(Y('#two'));
+        <pre>Y.setContext(Y('#two'));
 var b = Y('button'),
     p = Y('p');
 b.on('click', function (){
     p.toggle();
-});
-
-            </pre>
+});</pre>
     </section>
     <section>
         <h3>Create an element, once event</h3>
         <div class="content" id="three"></div>
-        <pre>
-var b = Y('&lt;button\&gt;click&lt;/button&gt;'),
+        <pre>var b = Y('&lt;button\&gt;click&lt;/button&gt;'),
     p = Y('&lt;p&gt;&lt;/p&gt;');
 Y('#three').append(b)   
 Y('#three').append(p)
@@ -60,16 +54,14 @@ p.html('some content');
 
 b.on('click', function (){
     p.toggle();
-});
-            </pre>
+});</pre>
     </section>
 
 
     <section>
         <h3>Extend Yocto</h3>
         <div class="content" id="four" style="position:relative;height:30px"></div>
-        <pre>
-var b = Y('&lt;button\&gt;click&lt;/button&gt;');
+        <pre>var b = Y('&lt;button\&gt;click&lt;/button&gt;');
 Y('#four').append(b);
 b.on('click', function () {
     var position = this.style(['left', 'right']);
@@ -79,8 +71,7 @@ Y.extend(function move(where, other) {
     where === 'right' 
     ? this.style({position:'absolute', [where]: '10px', left:'', top: '10px'})
     : this.style({position:'absolute', [where]: '10px', right: '', top: '10px'});
-});
-            </pre>
+});</pre>
     </section>
 </body>
 

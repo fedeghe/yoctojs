@@ -7,7 +7,7 @@ Y(function () {
             title: function (el) {
                 return el.innerHTML
             }
-        }).on('click', function (e, el) {
+        }).once('click', function (e, el) {
             Y(el).style({color:'green'}).html('yeah')
         })
     })();

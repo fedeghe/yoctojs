@@ -10,7 +10,7 @@ function _() {
             t2 = ({}).toString.call(o).match(/\[object\sArray\]/);
         return t1 && !!(t2 && t2.length);
     }
-    function isElement(o) {
+        function isElement(o) {
         return (
             typeof HTMLElement === 'object'
                 ? o instanceof HTMLElement
@@ -122,7 +122,7 @@ function _() {
         this.forEach(function () {
             var $ = this;
             this.addEventListener(eventType, function h(e) {
-                fn(e);
+                fn(e, $);
                 $.removeEventListener(eventType, h, false);
             }, false);
         });
@@ -138,44 +138,16 @@ function _() {
     };
     Y.prototype.addClass = function () {
         var adds = toArr(arguments);
-        this.forEach(function () {
-            var $ = this,
-                cls = $.className.split(/\s/);
-            adds.forEach(function (add) {
-                if (cls.indexOf(add) < 0) {
-                    cls.push(add);
-                }
-            });
-            $.className = cls.join(' ');
-        });
+        this.classList.add(adds);
         return this;
     };
     Y.prototype.removeClass = function () {
         var rms = toArr(arguments);
-        this.forEach(function () {
-            var $ = this,
-                cls = $.className.split(/\s/);
-            rms.forEach(function (rm) {
-                var index = cls.indexOf(rm);
-                if (index >= 0) {
-                    cls.splice(index, 1);
-                }
-            });
-            $.className = cls.join(' ');
-        });
+        this.classList.remove(rms);
         return this;
     };
     Y.prototype.replaceClass = function (outClass, inClass) {
-        this.forEach(function () {
-            var $ = this,
-                cls = $.className.split(/\s/),
-                index = cls.indexOf(outClass);
-            if (index >= 0) {
-                cls.splice(index, 1);
-                cls.push(inClass)
-                $.className = cls.join(' ')
-            }
-        });
+        this.classList.replace(outClass, inClass);
         return this;
     };
     Y.prototype.html = function (h) {
@@ -216,13 +188,6 @@ function _() {
         })
         return this;
     };
-    // wrap: function (what) {
-    //     this.forEach(function () {
-    //         var p = this.parentNode;
-    //         what.
-    //     })
-    //     return this;
-    // }
     
     function factory(sel) {
         return new Y(sel);
